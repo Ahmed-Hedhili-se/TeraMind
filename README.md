@@ -5,33 +5,23 @@ An AI advisor reads the GitHub repository of a model and recommends the best GPU
 
 SUP'COM web project — team of 2: **Adem YOUSSFI** (frontend) and **Ahmed HEDHILI** (backend).
 
-The frontend is complete and runs on its own with a simulated API. The real backend is in progress
-(see [Project status](#project-status)).
+The website runs on a real backend (Node.js + Express) and a real PostgreSQL database, both on your computer.
+Signing in only works when Docker is running and the backend server is started
+(see [Getting started](#getting-started-full-stack)).
 
-## Quick start (frontend only)
+## Demo accounts
 
-No database and no backend are needed: the frontend ships with a simulated API.
-
-Prerequisites: Node.js 22 LTS, npm, Git.
-
-```bash
-cd frontend
-npm install
-npm start          # http://localhost:4200
-```
-
-Demo accounts (simulated API):
+Created by `npx prisma db seed` (the database is pre-filled with realistic fictional data: 7 GPUs added by the admins,
+30 customers, about 150 rentals over the last 6 months and 12 contact messages).
 
 | Role | Email | Password |
 |---|---|---|
-| User | `jane.doe@example.com` | `Password123` |
-| Admin | `admin@teramind.example` | `Admin12345` |
-| Blocked user | `blocked@example.com` | `Password123` |
+| Admin | `adem.youssfi@teramind.local` | `ADMIN_PASSWORD` in `backend/.env` |
+| Admin | `ahmed.hedhili@teramind.local` | `ADMIN2_PASSWORD` in `backend/.env` |
+| Customer | `sarah.martin@example.com` (and 29 others, `firstname.lastname@example.com`) | `DEMO_USER_PASSWORD` in `backend/.env` (default `DemoUser2026!`) |
+| Blocked customer | `leo.schneider@example.com`, `ryan.patel@example.com` | same |
 
-The sign-in page lists these accounts: click one to fill in the form.
-
-Everything you create (accounts, rentals, messages, GPUs) is stored in the browser's `localStorage`.
-Clear the site data to go back to the demo data.
+Admin passwords are only stored in `backend/.env`, which is never committed.
 
 ## Framework choice
 
@@ -118,7 +108,7 @@ The recommendation page is a conversation with an AI agent (`docs/API.md`, secti
 - Conversations are saved: the history lets the user reopen or delete them. There is a daily message limit.
 - Prices, stock and estimates always come from the backend, never from the language model.
 
-With the simulated API (the default), the advisor's answers are **simulated in the browser**: keywords are recognised
+With the simulated API (`useMockApi: true`), the advisor's answers are **simulated in the browser**: keywords are recognised
 and the estimates use the same formulas as the backend simulator, but no language model is called and no repository
 is really read. The real agent runs in the backend.
 
@@ -126,13 +116,11 @@ is really read. The real agent runs in the backend.
 
 `docs/API.md` is the contract between the two halves of the project.
 
-- The frontend calls the API exactly as described in the contract. While the backend is being built, an Angular
-  interceptor (`frontend/src/app/core/mocks/`) answers these calls with demo data in the same JSON format,
-  including errors (401, 403, 404, 409, validation).
-- The setting is `useMockApi` in `frontend/src/environments/environment.ts`. Setting it to `false` sends the
-  calls to the real backend on `http://localhost:3000/api`.
-- Today the real backend implements authentication, the GPU catalog and the AI advisor. The other pages still need
-  the simulated API, so keep `useMockApi: true` for now.
+- The frontend calls the API exactly as described in the contract, and the backend implements every route of it.
+- `useMockApi` in `frontend/src/environments/environment.ts` is `false`: every call goes to the real backend on
+  `http://localhost:3000/api`. If the backend is stopped, the site shows "Unable to reach the server".
+- Setting it to `true` brings back the simulated API (an Angular interceptor in `frontend/src/app/core/mocks/` that
+  answers with demo data stored in the browser). It is only kept for the frontend unit tests and offline demos.
 - The AI advisor of the backend needs a language model: see the `GITHUB_TOKEN` and `LLM_*` settings in
   `backend/.env.example`. Without them the advisor is disabled and the quick form is shown instead.
 
@@ -184,8 +172,8 @@ Performance and accessibility:
 
 | Part | Done | Next |
 |---|---|---|
-| Backend | B1 setup (Docker, Prisma, seed, health) · B2 authentication (JWT, roles, Redis login rate limit) · security hardening · B3 GPU catalog (`GET /gpus`, `GET /gpus/:id`, availability) · B8 AI advisor tools (workload simulator, GitHub repo analysis, configuration ranking) · B9 AI advisor (conversations, live stream, daily quota) | B4–B7 (recommendation form, contact, rentals, admin) |
-| Frontend | F1–F10: layout, every public page, user area, admin area, motion & 3D, AI advisor · F12 legal notice and privacy policy pages · F13 code quality and optimization (ESLint, Prettier, Lighthouse, commented code) — all on the simulated API | F11 switch to the real API as the backend routes arrive |
+| Backend | B1 setup (Docker, Prisma, seed, health) · B2 authentication (JWT, roles, Redis login rate limit) · security hardening · B3 GPU catalog (`GET /gpus`, `GET /gpus/:id`, availability) · B4 recommendation form · B5 contact · B6 profile and rentals · B7 admin (stats, GPUs, users, rentals, messages) and realistic seed data · B8 AI advisor tools (workload simulator, GitHub repo analysis, configuration ranking) · B9 AI advisor (conversations, live stream, daily quota) | Final review before the presentation |
+| Frontend | F1–F10: layout, every public page, user area, admin area, motion & 3D, AI advisor · F12 legal notice and privacy policy pages · F13 code quality and optimization (ESLint, Prettier, Lighthouse, commented code) · F11 connected to the real backend | Final review before the presentation |
 
 ## Getting started (full stack)
 
@@ -197,10 +185,10 @@ docker compose up -d
 
 # 2. Backend (http://localhost:3000)
 cd backend
-cp .env.example .env        # then fill in the values
+cp .env.example .env        # then set JWT_SECRET and the admin passwords
 npm install
 npx prisma migrate dev
-npx prisma db seed
+npx prisma db seed          # GPUs, 2 admins, 30 customers, rentals, messages
 npm test                    # backend tests (Docker must be running)
 npm run dev
 

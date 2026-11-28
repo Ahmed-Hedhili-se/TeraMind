@@ -148,7 +148,7 @@ Messages d'erreur affichés en anglais, à partir de `error.message` renvoyé pa
 backend/
 ├── prisma/
 │   ├── schema.prisma
-│   └── seed.ts                   (GPU de démonstration + compte admin)
+│   └── seed.ts                   (GPU, 2 admins, 30 clients, locations sur 6 mois, messages)
 ├── src/
 │   ├── server.ts                 (démarrage du serveur)
 │   ├── app.ts                    (Express, CORS pour localhost:4200, JSON, routes, gestion d'erreurs)
@@ -166,7 +166,7 @@ backend/
 ```
 
 Variables d'environnement (`backend/.env.example`) :
-`PORT`, `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+`PORT`, `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN2_EMAIL`, `ADMIN2_PASSWORD`, `DEMO_USER_PASSWORD`.
 
 ---
 
@@ -293,7 +293,7 @@ model ContactMessage {
 - Utilisateur bloqué : login refusé (403) et requêtes avec un ancien token refusées (le middleware relit l'utilisateur en base).
 - Rate limiting (Redis) : 5 échecs de login maximum par couple IP + email sur 15 minutes → 429.
 - Un admin ne peut pas modifier son propre rôle ni se bloquer lui-même.
-- Le seed crée un compte admin à partir de `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+- Le seed crée les deux comptes admin (`ADMIN_EMAIL` / `ADMIN_PASSWORD` pour Adem, `ADMIN2_EMAIL` / `ADMIN2_PASSWORD` pour Ahmed), 30 clients fictifs (`DEMO_USER_PASSWORD`), des locations sur 6 mois et des messages de contact.
 
 ### GPU
 - « Supprimer » un GPU = le **désactiver** (`isActive = false`) : il disparaît du catalogue public mais l'historique des locations est conservé.
@@ -339,10 +339,10 @@ Une étape à la fois, testée puis validée avant de passer à la suivante.
 | B1 ✅ | `docker-compose.yml` (PostgreSQL + Redis), projet Express + TypeScript, Prisma, première migration, seed (GPU + admin), `GET /api/health` | `npm run dev` démarre, la base contient les GPU du seed |
 | B2 ✅ | Auth : register, login, me, bcrypt, JWT, middlewares `auth` et `requireRole`, rate limit Redis, format d'erreur commun | Login OK, 6ᵉ échec → 429, route admin refusée à un USER |
 | B3 ✅ | GPU : liste avec filtres et disponibilité, détail | Les filtres de API.md renvoient les bons résultats |
-| B4 | Recommandation | Les exemples de API.md donnent le résultat attendu |
-| B5 | Contact | Le message est enregistré en base |
-| B6 | Profil et locations utilisateur (créer, lister, annuler) | Une location qui dépasse le stock → 409 |
-| B7 | Admin : stats, GPU, utilisateurs, locations, messages | Toutes les routes `/api/admin/*` répondent selon API.md |
+| B4 ✅ | Recommandation | Les exemples de API.md donnent le résultat attendu |
+| B5 ✅ | Contact | Le message est enregistré en base |
+| B6 ✅ | Profil et locations utilisateur (créer, lister, annuler) | Une location qui dépasse le stock → 409 |
+| B7 ✅ | Admin : stats, GPU, utilisateurs, locations, messages | Toutes les routes `/api/admin/*` répondent selon API.md |
 | B8 ✅ | Outils du conseiller IA : caractéristiques des GPU, simulateur, analyse d'un dépôt GitHub, classement des configurations | Les tests du simulateur et de l'analyse passent |
 | B9 ✅ | Conseiller IA : route de conversation, ajoutée à API.md | À partir d'un lien GitHub, l'IA renvoie un classement de configurations |
 
@@ -359,7 +359,7 @@ Une étape à la fois, testée puis validée avant de passer à la suivante.
 | F8 ✅ | Espace admin : dashboard, GPU, utilisateurs, locations, messages | Toutes les actions admin fonctionnent |
 | F9 ✅ | Motion & 3D (`docs/DESIGN-MOTION.md`) : planète Three.js synchronisée avec le réseau neuronal (`SceneSync`), défilement Lenis, cartes en verre | Planète grande sur Home et petite ailleurs, réseau relié au curseur conservé, versions légères (mobile, animations réduites, sans WebGL) |
 | F10 ✅ | Conseiller IA sur `/recommend` (routes de API.md, section 10) : lien GitHub puis conversation, formulaire de F4 gardé en secours | L'utilisateur colle un lien et obtient un classement de configurations |
-| F11 | Brancher le frontend sur le vrai backend (`useMockApi: false`), au fur et à mesure que les routes B4–B7 arrivent | Le site fonctionne sans données fictives |
+| F11 ✅ | Brancher le frontend sur le vrai backend (`useMockApi: false`), au fur et à mesure que les routes B4–B7 arrivent | Le site fonctionne sans données fictives |
 | F12 ✅ | Pages légales : `/legal` (mentions légales, conditions d'utilisation, crédits) et `/privacy` (politique de confidentialité), liens dans le pied de page, l'inscription, le contact et le conseiller IA | Les deux pages sont accessibles et liées partout où l'utilisateur accepte ou envoie des données |
 | F13 ✅ | Qualité et optimisation : ESLint (règles Angular et accessibilité), Prettier, Lighthouse (textures WebP, pas de décalage de mise en page, contrastes, `robots.txt`) | `npm run lint` sans erreur, code formaté, Lighthouse ordinateur ≥ 90 en performance et 100 ailleurs |
 
