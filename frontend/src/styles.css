@@ -563,6 +563,22 @@
     font-weight: 600;
   }
 
+  /* Effets pixel art (composant shared/components/pixel-fx, images produites avec PixelFX) */
+  .pixel-fx {
+    display: block;
+    pointer-events: none; /* ne gêne jamais les clics */
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    image-rendering: pixelated; /* agrandissement sans flou : les pixels restent carrés */
+    animation: pixel-fx var(--fx-duration) steps(var(--fx-steps)) var(--fx-delay) both; /* une image après l'autre, une seule fois */
+  }
+
+  @keyframes pixel-fx {
+    to {
+      background-position: var(--fx-end) 0; /* fait défiler toute la bande */
+    }
+  }
+
   .planning-track {
     /* rangée du planning admin : un trait vertical par jour (la largeur d'un jour est donnée par la page) */
     background-image: linear-gradient(to right, var(--color-steel) 1px, transparent 1px);
@@ -746,6 +762,10 @@ html.lenis body {
 
 @media (prefers-reduced-motion: reduce) {
   /* respecte le réglage « réduire les animations » du système */
+  .pixel-fx {
+    display: none; /* effet purement décoratif : retiré */
+  }
+
   *,
   *::before,
   *::after {

@@ -19,6 +19,7 @@ import { Rental } from '../../../core/models/rental';
 import { GpuService } from '../../../core/services/gpu-service';
 import { RentalService } from '../../../core/services/rental-service';
 import { Alert } from '../../../shared/components/alert/alert';
+import { PixelFx } from '../../../shared/components/pixel-fx/pixel-fx';
 import { SplitText } from '../../../shared/components/split-text/split-text';
 import { formatDuration, nextFullHour, toDateTimeLocal } from '../../../shared/utils/date-time';
 
@@ -26,7 +27,7 @@ const HOUR_MS = 60 * 60 * 1000;
 
 @Component({
   selector: 'app-new-rental-page',
-  imports: [ReactiveFormsModule, RouterLink, CurrencyPipe, DatePipe, Alert, SplitText],
+  imports: [ReactiveFormsModule, RouterLink, CurrencyPipe, DatePipe, Alert, PixelFx, SplitText],
   templateUrl: './new-rental-page.html',
 })
 export class NewRentalPage implements OnInit {
