@@ -3,10 +3,15 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { authInterceptor } from '../../../core/interceptors/auth-interceptor';
 import { mockApiInterceptor } from '../../../core/mocks/mock-api-interceptor';
+import { environment } from '../../../../environments/environment';
 import { MOCK_ACCOUNTS } from '../../../core/mocks/mock-users';
 import { RecommendPage } from './recommend-page';
 
 describe('RecommendPage', () => {
+  const realApi = environment.useMockApi;
+  beforeAll(() => (environment.useMockApi = true)); // ce test utilise les réponses simulées du conseiller IA
+  afterAll(() => (environment.useMockApi = realApi));
+
   const setup = async (loggedIn: boolean) => {
     localStorage.clear();
     if (loggedIn) {

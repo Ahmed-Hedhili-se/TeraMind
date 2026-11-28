@@ -63,7 +63,7 @@ export class PrivacyPage {
       title: 'Data stored in your browser',
       paragraphs: [
         'When you sign in, your browser keeps a session token and your basic profile (name, email, role) in its local storage, so that you stay signed in when you reload the page. Signing out removes them.',
-        'In the demonstration version of the website, the demo data (accounts, rentals, messages, conversations) is also kept in your browser only. Clearing your browser data resets it.',
+        'All other data (accounts, rentals, messages) is stored in the PostgreSQL database of our server, not in your browser.',
       ],
     },
     {
