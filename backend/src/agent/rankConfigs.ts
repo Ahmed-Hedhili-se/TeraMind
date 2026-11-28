@@ -46,6 +46,10 @@ export interface RankOptions {
   durationHours?: number;
 }
 
+export function hasAdvisorSpecs(gpu: Gpu): boolean {      // bande passante et précisions renseignées (seed ou base)
+  return gpu.memoryBandwidthGbs > 0 && gpu.supportedPrecisions.length > 0;
+}
+
 export function toSpecs(gpu: Gpu): GpuSpecs {
   return {
     id: gpu.id, name: gpu.name, architecture: gpu.architecture, vramGb: gpu.vramGb, fp16Tflops: gpu.fp16Tflops,
@@ -61,7 +65,11 @@ export async function rankConfigs(profile: PartialProfile, options: RankOptions 
   }
   const objective = options.objective ?? 'best_balance';
 
-  const gpus = await prisma.gpu.findMany({ where: { isActive: true }, orderBy: { id: 'asc' } });
+  const active = await prisma.gpu.findMany({ where: { isActive: true }, orderBy: { id: 'asc' } });
+  const gpus = active.filter(hasAdvisorSpecs);
+  const noSpecs = active                                    // GPU ajouté par un admin sans les caractéristiques du conseiller
+    .filter((gpu) => !hasAdvisorSpecs(gpu))
+    .map((gpu) => ({ gpu: gpu.name, reason: 'The advisor does not know the technical specifications of this GPU yet.' }));
   const booked = await bookedUnitsByGpu(gpus.map((g) => g.id), toPeriod(options.startDate, options.durationHours));
   const free = new Map(gpus.map((g) => [g.id, availableUnits(g.totalUnits, booked.get(g.id) ?? 0)]));
 
@@ -85,7 +93,7 @@ export async function rankConfigs(profile: PartialProfile, options: RankOptions 
     objective,
     simulated: sims.length,
     items: picked.map(([verdict, sim], index) => toRanked(sim, verdict, index + 1, free.get(sim.config.gpu.id)!)),
-    excluded: excludedModels(sims),
+    excluded: [...excludedModels(sims), ...noSpecs],
     assumptions: assumptionsFor(profile.mode),
   };
 }

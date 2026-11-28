@@ -1,4 +1,5 @@
 import { env } from '../config/env';
+import { demoProvider } from './demoProvider';
 
 export interface ToolCall {
   id: string;
@@ -75,7 +76,7 @@ export const openAiCompatibleProvider: LlmProvider = {
   },
 };
 
-let current: LlmProvider = openAiCompatibleProvider;
+let current: LlmProvider = env.LLM_PROVIDER === 'demo' ? demoProvider : openAiCompatibleProvider; // choisi par LLM_PROVIDER dans .env
 
 export function getLlmProvider(): LlmProvider {
   return current;

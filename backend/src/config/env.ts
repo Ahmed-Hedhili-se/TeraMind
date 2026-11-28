@@ -14,7 +14,7 @@ const envSchema = z.object({
   ADMIN2_PASSWORD: z.string().min(8).optional(),
   DEMO_USER_PASSWORD: z.string().min(8).default('DemoUser2026!'), // mot de passe commun des clients fictifs du seed
   GITHUB_TOKEN: z.string().default(''),
-  LLM_PROVIDER: z.enum(['github']).default('github'),
+  LLM_PROVIDER: z.enum(['github', 'demo']).default('github'), // github = vrai modèle (API compatible OpenAI) · demo = règles, sans IA
   LLM_MODEL: z.string().default('openai/gpt-4.1'),
   LLM_BASE_URL: z.url().default('https://models.github.ai/inference'),
   LLM_API_KEY: z.string().default(''),

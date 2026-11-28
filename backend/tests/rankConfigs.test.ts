@@ -75,6 +75,24 @@ describe('rankConfigs', () => {
     expect(now.items[0].gpuId).toBe(top.id);
   });
 
+  it('sets aside a GPU added from the admin form, whose advisor specs are unknown', async () => {
+    const gpu = await prisma.gpu.create({                   // seulement les champs du formulaire admin (docs/API.md)
+      data: {
+        name: `Test GPU without specs ${Date.now()}`, manufacturer: 'NVIDIA', architecture: 'Hopper',
+        vramGb: 80, fp16Tflops: 900, pricePerHour: 0.01, totalUnits: 8, description: 'Created by a test.',
+      },
+    });
+    try {
+      const result = (await rankConfigs(inference7b, { objective: 'lowest_cost' })) as RankResult;
+      expect(result.items.some((i) => i.gpuId === gpu.id)).toBe(false); // pas recommandé malgré son prix très bas
+      expect(result.excluded).toContainEqual({
+        gpu: gpu.name, reason: 'The advisor does not know the technical specifications of this GPU yet.',
+      });
+    } finally {
+      await prisma.gpu.delete({ where: { id: gpu.id } });
+    }
+  });
+
   it('returns no item when nothing fits, and explains why for every GPU', async () => {
     const result = (await rankConfigs({ mode: 'FULL_FINETUNE', paramsBillions: 400, precision: 'BF16' })) as RankResult;
     expect(result.items).toEqual([]);
