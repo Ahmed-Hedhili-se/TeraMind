@@ -4,7 +4,7 @@ import { prisma } from './lib/prisma';
 import { redis } from './lib/redis';
 
 const server = app.listen(env.PORT, () => {
-  console.log(`NeuroGrid API running on http://localhost:${env.PORT}/api`);
+  console.log(`TeraMind API running on http://localhost:${env.PORT}/api`);
 });
 
 async function shutdown(signal: string) {

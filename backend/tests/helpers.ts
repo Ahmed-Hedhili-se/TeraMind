@@ -3,7 +3,7 @@ import { app } from '../src/app';
 import { prisma } from '../src/lib/prisma';
 import { redis } from '../src/lib/redis';
 
-export const TEST_DOMAIN = '@test.neurogrid.dev';
+export const TEST_DOMAIN = '@test.teramind.dev';
 
 let counter = 0;
 export function testEmail(label: string): string {

@@ -1,8 +1,8 @@
 {
-  "name": "neurogrid-backend",
+  "name": "teramind-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "NeuroGrid REST API (Express + TypeScript + Prisma)",
+  "description": "TeraMind REST API (Express + TypeScript + Prisma)",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",

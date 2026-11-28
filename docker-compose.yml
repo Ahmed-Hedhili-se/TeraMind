@@ -1,25 +1,27 @@
+name: teramind
+
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: neurogrid-postgres
+    container_name: teramind-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: neurogrid
-      POSTGRES_PASSWORD: neurogrid
-      POSTGRES_DB: neurogrid
+      POSTGRES_USER: teramind
+      POSTGRES_PASSWORD: teramind
+      POSTGRES_DB: teramind
     ports:
       - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U neurogrid -d neurogrid"]
+      test: ["CMD-SHELL", "pg_isready -U teramind -d teramind"]
       interval: 5s
       timeout: 3s
       retries: 10
 
   redis:
     image: redis:7-alpine
-    container_name: neurogrid-redis
+    container_name: teramind-redis
     restart: unless-stopped
     ports:
       - "6379:6379"

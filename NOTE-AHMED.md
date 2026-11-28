@@ -1,4 +1,4 @@
-# Note pour Ahmed — vrai backend branché (B4 à B7)
+# Note pour Ahmed — vrai backend branché (B4 à B7) et renommage en TeraMind
 
 Salut Ahmed,
 
@@ -32,16 +32,37 @@ Le bloc des 7 GPU est **inchangé**. Après les GPU, le seed crée maintenant :
 
 Le seed est déterministe et peut être relancé sans créer de doublons.
 
-## À faire de ton côté
+## Renommage NeuroGrid → TeraMind
 
-1. Récupère le travail :
+L'ancien nom « NeuroGrid » a été remplacé partout par « TeraMind » :
+
+| Avant | Maintenant |
+|---|---|
+| conteneurs `neurogrid-postgres`, `neurogrid-redis` | `teramind-postgres`, `teramind-redis` (projet Docker `teramind`) |
+| base, utilisateur et mot de passe PostgreSQL `neurogrid` | `teramind` |
+| `DATABASE_URL` `postgresql://neurogrid:neurogrid@localhost:5432/neurogrid?schema=public` | `postgresql://teramind:teramind@localhost:5432/teramind?schema=public` |
+| paquet `neurogrid-backend`, message « NeuroGrid API running » | `teramind-backend`, « TeraMind API running » |
+| domaine des tests `@test.neurogrid.dev` | `@test.teramind.dev` |
+
+PostgreSQL ne crée l'utilisateur et la base qu'au premier démarrage d'un volume vide : la base est donc
+**recréée** dans un nouveau volume (`teramind_postgres-data`). Rien n'est perdu, le seed remet toutes les données.
+
+## À faire de ton côté (dans cet ordre)
+
+1. **Avant le pull**, arrête tes anciens conteneurs (sinon ils gardent les ports 5432 et 6379) :
+   ```bash
+   docker compose down
+   ```
+   Si tu as déjà fait le pull : `docker rm -f neurogrid-postgres neurogrid-redis`.
+2. Récupère le travail :
    ```bash
    git pull --rebase origin main
    cd backend
    npm install
    ```
-2. Mets à jour ton `backend/.env` (voir `backend/.env.example`) :
+3. Mets à jour ton `backend/.env` (voir `backend/.env.example`) :
    ```env
+   DATABASE_URL="postgresql://teramind:teramind@localhost:5432/teramind?schema=public"
    ADMIN_EMAIL="adem.youssfi@teramind.local"
    ADMIN_PASSWORD="choisis-un-mot-de-passe"
    ADMIN2_EMAIL="ahmed.hedhili@teramind.local"
@@ -49,14 +70,16 @@ Le seed est déterministe et peut être relancé sans créer de doublons.
    DEMO_USER_PASSWORD="DemoUser2026!"
    ```
    Ces variables sont déclarées dans `src/config/env.ts` (`ADMIN2_*` optionnels, `DEMO_USER_PASSWORD` avec une valeur par défaut).
-3. Remplis la base :
+4. Crée et remplis la nouvelle base (depuis la racine puis `backend/`) :
    ```bash
    docker compose up -d
+   cd backend
    npx prisma migrate deploy
    npx prisma db seed
    npm test
    ```
-   L'ancien compte `admin@neurogrid.dev`, s'il existe dans ta base, reste admin. Tu peux le supprimer ou le garder.
+5. Facultatif : l'ancien volume `projetweb_postgres-data` (ancienne base NeuroGrid) ne sert plus.
+   Tu peux le supprimer avec `docker volume rm projetweb_postgres-data`.
 
 ## Un point à corriger dans la partie IA (je n'y ai pas touché)
 
