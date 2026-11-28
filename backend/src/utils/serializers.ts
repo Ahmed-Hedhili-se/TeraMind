@@ -1,4 +1,4 @@
-import { AgentConversation, AgentMessage, Gpu, Prisma, User } from '@prisma/client';
+import { AgentConversation, AgentMessage, ContactMessage, Gpu, Prisma, Rental, User } from '@prisma/client';
 
 export function toConversation(conversation: AgentConversation & { _count: { messages: number } }) {
   return {
@@ -63,5 +63,48 @@ export function toPublicUser(user: User) {
     role: user.role,
     isBlocked: user.isBlocked,
     createdAt: user.createdAt.toISOString(),
+  };
+}
+
+export type RentalStatusName = 'UPCOMING' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED';
+
+export function rentalStatus(rental: Rental, now = new Date()): RentalStatusName { // statut calculé à partir des dates (docs/API.md, objet Rental)
+  if (rental.status === 'CANCELLED') return 'CANCELLED';
+  if (now < rental.startDate) return 'UPCOMING';
+  if (now < rental.endDate) return 'ACTIVE';
+  return 'COMPLETED';
+}
+
+export function toRental(rental: Rental & { gpu: Gpu }) { // objet « Rental » de docs/API.md
+  return {
+    id: rental.id,
+    quantity: rental.quantity,
+    startDate: rental.startDate.toISOString(),
+    durationHours: rental.durationHours,
+    endDate: rental.endDate.toISOString(),
+    totalPrice: toPrice(rental.totalPrice),
+    status: rentalStatus(rental),
+    cancelledAt: rental.cancelledAt ? rental.cancelledAt.toISOString() : null,
+    createdAt: rental.createdAt.toISOString(),
+    gpu: toGpuSummary(rental.gpu),
+  };
+}
+
+export function toAdminRental(rental: Rental & { gpu: Gpu; user: User }) { // « Rental » + l'utilisateur (vue administrateur)
+  return {
+    ...toRental(rental),
+    user: { id: rental.user.id, email: rental.user.email, firstName: rental.user.firstName, lastName: rental.user.lastName },
+  };
+}
+
+export function toContactMessage(message: ContactMessage) { // objet « ContactMessage » de docs/API.md
+  return {
+    id: message.id,
+    name: message.name,
+    email: message.email,
+    subject: message.subject,
+    message: message.message,
+    isRead: message.isRead,
+    createdAt: message.createdAt.toISOString(),
   };
 }

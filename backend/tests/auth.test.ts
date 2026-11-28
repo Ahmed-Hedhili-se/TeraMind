@@ -178,10 +178,10 @@ describe('Admin routes protection', () => {
     expect(res.status).toBe(401);
   });
 
-  it('lets an ADMIN through (route not implemented yet → 404)', async () => {
+  it('lets an ADMIN through', async () => {
     const token = await loginAdmin();
     expect(token).toBeTruthy();
     const res = await request(app).get('/api/admin/stats').set('Authorization', `Bearer ${token}`);
-    expect(res.status).toBe(404);
+    expect(res.status).toBe(200);
   });
 });

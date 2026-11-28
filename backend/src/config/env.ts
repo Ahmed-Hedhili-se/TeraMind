@@ -10,6 +10,9 @@ const envSchema = z.object({
   CORS_ORIGIN: z.string().default('http://localhost:4200'),
   ADMIN_EMAIL: z.email().optional(),
   ADMIN_PASSWORD: z.string().min(8).optional(),
+  ADMIN2_EMAIL: z.email().optional(), // second administrateur créé par le seed
+  ADMIN2_PASSWORD: z.string().min(8).optional(),
+  DEMO_USER_PASSWORD: z.string().min(8).default('DemoUser2026!'), // mot de passe commun des clients fictifs du seed
   GITHUB_TOKEN: z.string().default(''),
   LLM_PROVIDER: z.enum(['github']).default('github'),
   LLM_MODEL: z.string().default('openai/gpt-4.1'),
