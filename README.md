@@ -1,4 +1,29 @@
-# TeraMind
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="docs/assets/logo-light.svg" alt="TeraMind" width="380">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Rent data-center GPUs by the hour, and let an AI advisor pick the right one for your model.</strong>
+</p>
+
+<p align="center">
+  <img alt="Angular 22" src="https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white">
+  <img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
+  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white">
+  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs&logoColor=white">
+  <img alt="Express 5" src="https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white">
+  <img alt="Prisma 6" src="https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white">
+  <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white">
+  <img alt="Redis" src="https://img.shields.io/badge/Redis-rate_limit-DC382D?logo=redis&logoColor=white">
+  <img alt="181 tests passing" src="https://img.shields.io/badge/tests-181_passing-2EA44F?logo=vitest&logoColor=white">
+</p>
+
+<p align="center">
+  <img src="docs/assets/screenshots/home.jpg" alt="TeraMind home page with the 3D planet" width="900">
+</p>
 
 Corporate website of **TeraMind**, a fictional company that rents GPUs for AI workloads.
 An AI advisor reads the GitHub repository of a model and recommends the best GPU configuration for it.
@@ -22,6 +47,12 @@ Created by `npx prisma db seed` (the database is pre-filled with realistic ficti
 | Blocked customer | `leo.schneider@example.com`, `ryan.patel@example.com` | same |
 
 Admin passwords are only stored in `backend/.env`, which is never committed.
+
+## Screenshots
+
+| GPU catalog | Admin dashboard |
+|---|---|
+| <img src="docs/assets/screenshots/catalog.jpg" alt="GPU catalog with filters"> | <img src="docs/assets/screenshots/admin.jpg" alt="Admin dashboard with the seeded data"> |
 
 ## Framework choice
 
@@ -88,7 +119,8 @@ All pages are responsive (phone, tablet, desktop).
 - **Feedback**: loading skeletons, success and error alerts, confirmation dialogs before destructive actions.
 - **Accessibility**: semantic HTML, keyboard focus, ARIA labels, contrast checked in the design charter,
   `prefers-reduced-motion` respected.
-- **Tests**: 79 unit tests (Vitest) on services, pages and the simulated API.
+- **Tests**: 80 frontend unit tests (Vitest) on services, pages and the simulated API, and 101 backend tests
+  (Vitest + Supertest on the real database: auth, catalog, rentals, admin, simulator, repository analysis, advisor routes).
 - **Code quality**: ESLint (Angular, TypeScript and accessibility rules) and Prettier run on the whole frontend with no remaining issue;
   the source code is commented in French.
 - **Lighthouse** (production build, desktop): Accessibility 100, Best Practices 100 and SEO 100 on Home, GPU catalog,
@@ -98,6 +130,10 @@ All pages are responsive (phone, tablet, desktop).
 ### AI GPU advisor
 
 The recommendation page is a conversation with an AI agent (`docs/API.md`, section 10):
+
+<p align="center">
+  <img src="docs/assets/screenshots/advisor.jpg" alt="AI advisor analyzing the artidoro/qlora repository" width="760">
+</p>
 
 - The user pastes the link of a public GitHub repository, describes the workload in plain text, or both.
 - The agent reads the repository (model size, precision, LoRA / QLoRA, FlashAttention...) and shows what it understood,
@@ -123,6 +159,9 @@ is really read. The real agent runs in the backend.
   answers with demo data stored in the browser). It is only kept for the frontend unit tests and offline demos.
 - The AI advisor of the backend needs a language model: see the `GITHUB_TOKEN` and `LLM_*` settings in
   `backend/.env.example`. Without them the advisor is disabled and the quick form is shown instead.
+- `LLM_PROVIDER="demo"` runs the advisor **without any AI model**: simple rules call the same real tools (GitHub
+  repository reading, simulator, database), so the whole feature can be shown offline or when the AI quota is used up.
+  Its answers say "Demo mode".
 
 ## Motion & 3D
 
@@ -164,7 +203,8 @@ Performance and accessibility:
 │   ├── API.md            API contract (routes, bodies, JSON responses, roles)
 │   ├── DESIGN.md         Visual design reference (colors, fonts, components)
 │   ├── DESIGN-MOTION.md  Motion, 3D scene and accent colors (extends DESIGN.md)
-│   └── objectif2/        Sitemap, wireframes, design charter, technology choices
+│   ├── objectif2/        Sitemap, wireframes, design charter, technology choices
+│   └── assets/           Logo and screenshots of this README
 └── docker-compose.yml    PostgreSQL + Redis
 ```
 
