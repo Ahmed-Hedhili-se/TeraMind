@@ -26,7 +26,7 @@ export class LegalPage {
       title: 'Website publisher',
       paragraphs: [
         'This website is published by TeraMind, a fictional company that rents data-center GPUs for AI workloads.',
-        "It was designed and built as a web project at SUP'COM (Higher School of Communication of Tunis) by Adem YOUSSFI (frontend and design) and Ahmed HEDHILI (backend and AI advisor).",
+        'It was designed and built as a web project by Adem YOUSSFI (frontend and design) and Ahmed HEDHILI (backend and AI advisor).',
       ],
     },
     {
