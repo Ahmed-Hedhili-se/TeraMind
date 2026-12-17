@@ -1,6 +1,6 @@
 # TeraMind — Justification des choix technologiques
 
-> Objectif 2 · Projet web SUP'COM · équipe de 2 (personne A : backend, personne B : frontend)
+> Objectif 2 · Projet web · équipe de 2 (personne A : backend, personne B : frontend)
 
 TeraMind est le site d'une entreprise fictive qui loue des GPU pour l'intelligence artificielle
 et recommande le GPU adapté à un modèle. Il a besoin :

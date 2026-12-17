@@ -2,7 +2,7 @@
 
 > Site institutionnel (en anglais) de **TeraMind**, entreprise fictive qui loue des GPU pour l'IA
 > et recommande le GPU optimal selon le modèle à entraîner ou à servir.
-> Projet web SUP'COM — équipe de 2 : **personne A = backend**, **personne B = frontend**.
+> Projet web — équipe de 2 : **personne A = backend**, **personne B = frontend**.
 
 Documents liés :
 - [API.md](API.md) — contrat de l'API (source de vérité pour le backend **et** le frontend)

@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/readme/hero-still.webp">
-    <img src="docs/assets/readme/hero.webp" width="100%" alt="TeraMind. Rent data-center GPUs by the hour, and let an AI advisor pick the right one for your model.">
-  </picture>
+  <img src="docs/assets/readme/hero.svg" width="100%" alt="TeraMind. Rent data-center GPUs by the hour, and let an AI advisor pick the right one for your model.">
 </p>
 
 <p align="center">
@@ -42,7 +39,7 @@
 Corporate website of **TeraMind**, a fictional company that rents GPUs for AI workloads.
 An AI advisor reads the GitHub repository of a model and recommends the best GPU configuration for it.
 
-SUP'COM web project — team of 2: **Adem YOUSSFI** (frontend) and **Ahmed HEDHILI** (backend).
+Web project — team of 2: **Adem YOUSSFI** (frontend) and **Ahmed HEDHILI** (backend).
 
 The website runs on a real backend (Node.js + Express) and a real PostgreSQL database, both on your computer.
 Signing in only works when Docker is running and the backend server is started
@@ -70,10 +67,10 @@ Signing in only works when Docker is running and the backend server is started
 <p><img src="docs/assets/readme/section-demo-video.svg" width="100%" alt="Demo video"></p>
 
 <p align="center">
-  <a href="docs/demo/TeraMind_Demo.webm"><img src="docs/assets/readme/demo-video.webp" width="82%" alt="Watch the demo video of TeraMind"></a>
+  <a href="https://drive.google.com/drive/folders/1hdW4gCyKE2m4AGl7FXQaEbGjvL6mxVUm"><img src="docs/assets/readme/demo-video.webp" width="82%" alt="Watch the demo video of TeraMind"></a>
 </p>
 
-[docs/demo/TeraMind_Demo.webm](docs/demo/TeraMind_Demo.webm) (2 min 38 s, no voice): the real website on the left and, on the right, the live API calls and the PostgreSQL / Redis rows they create (catalog, sign-up, rental, AI advisor, admin, account blocking, login rate limit).
+[Watch the complete video on Google Drive](https://drive.google.com/drive/folders/1hdW4gCyKE2m4AGl7FXQaEbGjvL6mxVUm) (3 min 10 s, with voice): the real website on the left and, on the right, the live API calls and the PostgreSQL / Redis rows they create (catalog, sign-up, rental, AI advisor, admin, account blocking, login rate limit).
 
 <br>
 
