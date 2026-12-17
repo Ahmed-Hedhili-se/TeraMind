@@ -54,6 +54,10 @@ Admin passwords are only stored in `backend/.env`, which is never committed.
 |---|---|
 | <img src="docs/assets/screenshots/catalog.jpg" alt="GPU catalog with filters"> | <img src="docs/assets/screenshots/admin.jpg" alt="Admin dashboard with the seeded data"> |
 
+## Demo video
+
+[docs/demo/TeraMind_Demo.webm](docs/demo/TeraMind_Demo.webm) (2 min 38 s, no voice): the real website on the left and, on the right, the live API calls and the PostgreSQL / Redis rows they create (catalog, sign-up, rental, AI advisor, admin, account blocking, login rate limit).
+
 ## Framework choice
 
 **Frontend: Angular** (version 22, standalone components, strict TypeScript).
