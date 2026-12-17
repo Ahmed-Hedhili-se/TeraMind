@@ -14,9 +14,9 @@ const envSchema = z.object({
   ADMIN2_PASSWORD: z.string().min(8).optional(),
   DEMO_USER_PASSWORD: z.string().min(8).default('DemoUser2026!'), // mot de passe commun des clients fictifs du seed
   GITHUB_TOKEN: z.string().default(''),
-  LLM_PROVIDER: z.enum(['github', 'demo']).default('github'), // github = vrai modèle (API compatible OpenAI) · demo = règles, sans IA
-  LLM_MODEL: z.string().default('openai/gpt-4.1'),
-  LLM_BASE_URL: z.url().default('https://models.github.ai/inference'),
+  LLM_PROVIDER: z.enum(['auto', 'github', 'demo']).default('auto'), // auto = vraie IA si LLM_API_KEY est remplie, sinon démo · github = toujours l'API · demo = toujours les règles, sans IA
+  LLM_MODEL: z.string().min(1).default('gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite'), // séparés par des virgules : le 1er est utilisé, les autres en secours
+  LLM_BASE_URL: z.url().default('https://generativelanguage.googleapis.com/v1beta/openai'),
   LLM_API_KEY: z.string().default(''),
   AGENT_DAILY_LIMIT: z.coerce.number().int().positive().default(30),
 });

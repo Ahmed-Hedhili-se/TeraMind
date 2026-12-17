@@ -51,6 +51,7 @@ export async function runAgentTurn(input: TurnInput): Promise<TurnResult> {
 
   let toolCalls = 0;
   let content: string | null = null;
+  let repoError: string | null = null; // dépôt illisible : affiché à coup sûr, sans compter sur l'IA pour le dire
   for (let call = 0; call < MAX_LLM_CALLS && content === null; call++) {
     if (Date.now() > deadline) throw new LlmError('The analysis took too long. Please try again with a simpler question.');
     const reply = await provider.complete(messages, TOOL_DEFINITIONS);
@@ -64,19 +65,22 @@ export async function runAgentTurn(input: TurnInput): Promise<TurnResult> {
     messages.push({
       role: 'assistant',
       content: reply.content,
-      tool_calls: reply.toolCalls.map((t) => ({ id: t.id, type: 'function', function: { name: t.name, arguments: t.arguments } })),
+      tool_calls: reply.toolCalls.map((t) => ({ ...t.extra, id: t.id, type: 'function', function: { name: t.name, arguments: t.arguments } })),
     });
     for (const toolCall of reply.toolCalls) {
       toolCalls += 1;
       const result = toolCalls > MAX_TOOL_CALLS
         ? { error: 'Tool limit reached for this message: answer the user now with what you know.' }
         : await executeTool(toolCall.name, toolCall.arguments, ctx);
+      if (toolCall.name === 'analyze_repo') repoError = (result as { error?: string }).error ?? null;
       messages.push({ role: 'tool', tool_call_id: toolCall.id, content: JSON.stringify(result).slice(0, TOOL_RESULT_CHARS) });
     }
   }
   if (content === null || content.trim() === '') {
     content = 'I could not finish the analysis for this message. Please rephrase or give me more details about your model.';
   }
+
+  if (repoError) content = `**I could not read the repository.** ${repoError}\n\n${content}`;
 
   if (JSON.stringify(state.profile) !== profileBefore) {
     const card = profileCard(state);

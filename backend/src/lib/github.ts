@@ -1,6 +1,7 @@
 import { env } from '../config/env';
 
 const API = 'https://api.github.com';
+const RAW = 'https://raw.githubusercontent.com';
 const TIMEOUT_MS = 10_000;
 const NAME = /^[A-Za-z0-9_.-]{1,100}$/;
 
@@ -77,8 +78,14 @@ export const githubSource: RepoSource = {
 
   async readFile(ref, branch, path) {
     const encoded = path.split('/').map(encodeURIComponent).join('/');
-    const res = await githubFetch(`${repoPath(ref)}/contents/${encoded}?ref=${encodeURIComponent(branch)}`,
-      'application/vnd.github.raw');
+    let res: Response;
+    try {
+      res = await fetch(`${RAW}/${ref.owner}/${ref.repo}/${encodeURIComponent(branch)}/${encoded}`, { signal: AbortSignal.timeout(TIMEOUT_MS) }); // hors de l'API : ne compte pas dans la limite de 60 requêtes par heure
+    } catch {
+      throw new RepoError('GitHub did not answer in time. Try again later.');
+    }
+    if (res.status === 404) throw new RepoError('Repository or file not found (only public repositories can be read).');
+    if (!res.ok) throw new RepoError(`GitHub returned an error (${res.status}).`);
     return res.text();
   },
 };

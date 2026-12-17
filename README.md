@@ -18,7 +18,7 @@
   <img alt="Prisma 6" src="https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white">
   <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white">
   <img alt="Redis" src="https://img.shields.io/badge/Redis-rate_limit-DC382D?logo=redis&logoColor=white">
-  <img alt="181 tests passing" src="https://img.shields.io/badge/tests-181_passing-2EA44F?logo=vitest&logoColor=white">
+  <img alt="185 tests passing" src="https://img.shields.io/badge/tests-185_passing-2EA44F?logo=vitest&logoColor=white">
 </p>
 
 <p align="center">
@@ -123,7 +123,7 @@ All pages are responsive (phone, tablet, desktop).
 - **Feedback**: loading skeletons, success and error alerts, confirmation dialogs before destructive actions.
 - **Accessibility**: semantic HTML, keyboard focus, ARIA labels, contrast checked in the design charter,
   `prefers-reduced-motion` respected.
-- **Tests**: 80 frontend unit tests (Vitest) on services, pages and the simulated API, and 101 backend tests
+- **Tests**: 80 frontend unit tests (Vitest) on services, pages and the simulated API, and 105 backend tests
   (Vitest + Supertest on the real database: auth, catalog, rentals, admin, simulator, repository analysis, advisor routes).
 - **Code quality**: ESLint (Angular, TypeScript and accessibility rules) and Prettier run on the whole frontend with no remaining issue;
   the source code is commented in French.
@@ -148,6 +148,11 @@ The recommendation page is a conversation with an AI agent (`docs/API.md`, secti
 - Conversations are saved: the history lets the user reopen or delete them. There is a daily message limit.
 - Prices, stock and estimates always come from the backend, never from the language model.
 
+**AI models.** The advisor was first built for **GPT-4.1** (through the GitHub Models API), then moved to **Google Gemini**,
+with which it has been tested and works: it reads a real repository and answers in about 20 seconds.
+**No key? It still works:** without an API key, the advisor switches to the demo mode by itself, so anyone can try it right
+after cloning the project.
+
 With the simulated API (`useMockApi: true`), the advisor's answers are **simulated in the browser**: keywords are recognised
 and the estimates use the same formulas as the backend simulator, but no language model is called and no repository
 is really read. The real agent runs in the backend.
@@ -161,12 +166,11 @@ is really read. The real agent runs in the backend.
   `http://localhost:3000/api`. If the backend is stopped, the site shows "Unable to reach the server".
 - Setting it to `true` brings back the simulated API (an Angular interceptor in `frontend/src/app/core/mocks/` that
   answers with demo data stored in the browser). It is only kept for the frontend unit tests and offline demos.
-- The AI advisor works right after cloning: `backend/.env.example` sets `LLM_PROVIDER="demo"`, which needs **no API
-  key**. Simple rules call the same real tools as the AI (GitHub repository reading, simulator, database) and the
-  answers say "Demo mode".
-- To use a real language model, set `LLM_PROVIDER="github"` and a `GITHUB_TOKEN` (or any OpenAI-compatible
-  `LLM_BASE_URL` + `LLM_API_KEY`) in `backend/.env`. Without a key in that mode, the advisor is disabled and the quick
-  form is shown instead.
+- The AI advisor works right after cloning, with no key. It has two modes, chosen automatically (`LLM_PROVIDER="auto"` in `backend/.env`):
+  - **Real AI model** when `LLM_API_KEY` is filled. Google Gemini by default; a free key can be created on
+    [Google AI Studio](https://aistudio.google.com/apikey). Each person uses their own key, which is never committed.
+  - **Demo mode** when no key is set: no AI model, simple rules call the same real tools (GitHub repository reading,
+    simulator, database). Its answers say "Demo mode". `LLM_PROVIDER="demo"` forces this mode.
 
 ## Motion & 3D
 
