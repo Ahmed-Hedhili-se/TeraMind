@@ -8,7 +8,6 @@ import { SiteBackground } from './layout/site-background/site-background';
 @Component({
   imports: [RouterOutlet, Navbar, Footer, SiteBackground], // composants utilisés dans le layout
   selector: 'app-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {

@@ -157,11 +157,12 @@ is really read. The real agent runs in the backend.
   `http://localhost:3000/api`. If the backend is stopped, the site shows "Unable to reach the server".
 - Setting it to `true` brings back the simulated API (an Angular interceptor in `frontend/src/app/core/mocks/` that
   answers with demo data stored in the browser). It is only kept for the frontend unit tests and offline demos.
-- The AI advisor of the backend needs a language model: see the `GITHUB_TOKEN` and `LLM_*` settings in
-  `backend/.env.example`. Without them the advisor is disabled and the quick form is shown instead.
-- `LLM_PROVIDER="demo"` runs the advisor **without any AI model**: simple rules call the same real tools (GitHub
-  repository reading, simulator, database), so the whole feature can be shown offline or when the AI quota is used up.
-  Its answers say "Demo mode".
+- The AI advisor works right after cloning: `backend/.env.example` sets `LLM_PROVIDER="demo"`, which needs **no API
+  key**. Simple rules call the same real tools as the AI (GitHub repository reading, simulator, database) and the
+  answers say "Demo mode".
+- To use a real language model, set `LLM_PROVIDER="github"` and a `GITHUB_TOKEN` (or any OpenAI-compatible
+  `LLM_BASE_URL` + `LLM_API_KEY`) in `backend/.env`. Without a key in that mode, the advisor is disabled and the quick
+  form is shown instead.
 
 ## Motion & 3D
 
